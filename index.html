@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>stNess_port | дизайн</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #0a0a1a;
+            --neon-purple: #bc13fe;
+            --neon-pink: #ff44cc;
+            --neon-blue: #0abdc6;
+            --neon-text: #d300ff;
+            --glow: 0 0 10px rgba(188, 19, 254, 0.8),
+                     0 0 20px rgba(188, 19, 254, 0.6),
+                     0 0 30px rgba(188, 19, 254, 0.4);
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 60px 0 40px;
+            position: relative;
+            margin-bottom: 50px;
+            border-bottom: 1px solid var(--neon-purple);
+            box-shadow: 0 10px 20px -10px var(--neon-purple);
+        }
+        
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            margin: 0 0 20px;
+            color: var(--neon-text);
+            text-shadow: var(--glow);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--neon-blue);
+            font-weight: 500;
+        }
+        
+        .telegram-link {
+            display: inline-block;
+            padding: 15px 35px;
+            background: transparent;
+            color: var(--neon-pink);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: all 0.3s;
+            border: 2px solid var(--neon-pink);
+            box-shadow: var(--glow);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+        
+        .telegram-link:hover {
+            background: rgba(255, 68, 204, 0.2);
+            text-shadow: 0 0 10px var(--neon-pink);
+            box-shadow: 0 0 20px var(--neon-pink);
+        }
+        
+        .telegram-link::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                transparent, transparent, transparent,
+                rgba(255, 68, 204, 0.1),
+                transparent, transparent, transparent
+            );
+            transform: rotate(30deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: rotate(30deg) translate(-30%, -30%); }
+            100% { transform: rotate(30deg) translate(30%, 30%); }
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+        
+        .portfolio-item {
+            background: rgba(10, 10, 26, 0.7);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(188, 19, 254, 0.3);
+            transition: all 0.4s;
+            border: 1px solid rgba(188, 19, 254, 0.3);
+            position: relative;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px var(--neon-purple),
+                        0 10px 40px rgba(188, 19, 254, 0.4);
+            border-color: var(--neon-purple);
+        }
+        
+        .portfolio-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(30%) contrast(110%);
+            transition: all 0.5s;
+        }
+        
+        .portfolio-item:hover .portfolio-img {
+            filter: grayscale(0%) contrast(120%);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(10, 10, 26, 0.9), transparent);
+            padding: 30px 20px 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin: 0 0 10px;
+            color: white;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+        
+        .portfolio-desc {
+            font-size: 1rem;
+            margin: 0;
+            color: var(--neon-blue);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(188, 19, 254, 0.3);
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-purple), transparent);
+            box-shadow: 0 0 10px var(--neon-purple);
+        }
+        
+        .footer-text {
+            font-size: 1rem;
+            color: var(--neon-blue);
+            margin: 10px 0;
+        }
+        
+        .footer-link {
+            color: var(--neon-pink);
+            text-decoration: none;
+            text-shadow: 0 0 5px var(--neon-pink);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+                padding: 0 20px;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .portfolio-img {
+                height: 220px;
+            }
+        }
+        
+        /* Неоновые анимации */
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                text-shadow: var(--glow);
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+            }
+        }
+        
+        .neon-flicker {
+            animation: flicker 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .neon-pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="neon-flicker">STNESS_PORT</h1>
+            <p class="subtitle neon-pulse">дизайн • Неон • Футуризм • Колор</p>
+            <a href="https://t.me/stNess_port" class="telegram-link" target="_blank">TELEGRAM CHANNEL</a>
+        </header>
+        
+        <div class="portfolio-grid">
+            <!-- ЗАМЕНИТЬ ФОТО 1 -->
+            <div class="portfolio-item">
+                <img src="photo_2025-08-03_21-34-43.jpg" alt="Неоновый брендинг" class="portfolio-img">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-title">Summer Banner</h3>
+                    <p class="portfolio-desc">Летнее время самое жаркое</p>
+                </div>
+            </div>
+            
+            <!-- ЗАМЕНИТЬ ФОТО 2 -->
+            <div class="portfolio-item">
+                <img src="photo_2025-08-03_21-35-08.jpg" alt="Киберпанк плакаты" class="portfolio-img">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-title">ballet</h3>
+                    <p class="portfolio-desc">Серия балета</p>
+                </div>
+            </div>
+            
+            <!-- ЗАМЕНИТЬ ФОТО 3 -->
+            <div class="portfolio-item">
+                <img src="photo_2025-08-03_21-41-38.jpg" alt="UI/UX дизайн" class="portfolio-img">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-title">Blue Teardrop</h3>
+                    <p class="portfolio-desc">Иногда разная цветовая гама дает разные смыслы</p>
+                </div>
+            </div>
+            
+            <!-- ЗАМЕНИТЬ ФОТО 4 -->
+            <div class="portfolio-item">
+                <img src="photo_2025-08-03_21-34-59.jpg" alt="3D иллюстрация" class="portfolio-img">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-title">Chess before death</h3>
+                    <p class="portfolio-desc">Иногда даже игра в шахматы смертельна</p>
+                </div>
+            </div>
+            
+            <!-- ЗАМЕНИТЬ ФОТО 5 -->
+            <div class="portfolio-item">
+                <img src="photo_2025-08-03_21-35-04.jpg" alt="Глитч арт" class="portfolio-img">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-title">Red Lanterns</h3>
+                    <p class="portfolio-desc">Красный цвет может нести как и зло,так и добро</p>
+                </div>
+            </div>
+            
+            <!-- ЗАМЕНИТЬ ФОТО 6 -->
+            <div class="portfolio-item">
+                <img src="photo_2025-08-03_21-41-43.jpg" alt="Неоновая типографика" class="portfolio-img">
+                <div class="portfolio-overlay">
+                    <h3 class="portfolio-title">sunny garden</h3>
+                    <p class="portfolio-desc">иногда даже самое обычное кажется прекрасным</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p class="footer-text">© 2023 STNESS_PORT | КИБЕРДИЗАЙН</p>
+            <p class="footer-text">СВЯЗЬ: <a href="https://t.me/stNess_port" class="footer-link">@STNESS_PORT</a></p>
+        </footer>
+    </div>
+</body>
+</html>
